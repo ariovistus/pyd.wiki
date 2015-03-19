@@ -1,7 +1,9 @@
 == Pyd ==
 
-Pyd is a library for the D programming language that wraps the raw Python/C API with a cleaner, simpler interface. It makes exposing raw D functions and classes to Python almost trivially simple. It bears certain similarities to Boost.Python, and indeed Boost.Python is a major influence on Pyd. 
+Pyd is a library for the D programming language that wraps the raw Python/C API with a cleaner, simpler interface. It makes exposing raw D functions and classes to Python almost trivially simple. It bears certain similarities to Boost.Python, and indeed Boost.Python is a major influence on Pyd.
 
+Please note that the documents are in draft stage - see [[https://bitbucket.org/ariovistus/pyd/wiki/QuickStart | bitbucket]]
+or [[http://pyd.readthedocs.org/en/latest/ | readthedocs]] for more finished versions that may nonetheless be somewhat out of date.
 
 == Reference ==
 [[QuickStart|Extending Python with D]]
