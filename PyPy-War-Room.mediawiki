@@ -1,0 +1,5 @@
+==things to look into
+*there is a thing called cpyext that can use recompiled cpython extension modules
+*there is a thing called [[http://morepypy.blogspot.com/2012/06/architecture-of-cppyy.html|cppyy]] that can provide limited pypy calls c++ \\ 
+it uses ctypes and a reflection engine on the c++ side. It claims to interact nicely with the JIT.
+*there is a thing called [[http://cffi.readthedocs.org|cffi]] that can provide pypy (and cpython) calls C
