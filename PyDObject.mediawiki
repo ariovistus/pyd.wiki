@@ -1,0 +1,64 @@
+==PydObject==
+The PydObject class wraps a PyObject*, using the D garbage collector to handle the reference count so that you don't have to. It also overloads quite a lot of operators, and tries to make using Python objects in D code as much like using them in Python as possible. However, it is incomplete (the function and method call methods in particular need work, and there are a number of helper functions that need to be written), and remains a work in progress.
+===Authors===
+>Kirk McDonald
+===See also===
+[[http://docs.python.org/api/api.html|The Python/C API]]\\
+[[http://ariovistus.bitbucket.org/pyd/infrastructure/pyd/pydobject.html|pyd.pydobject]]
+===Table of Contents===
+<<toc PydObject>>
+
+==PydObject==
+===Arithmetic===
+The following operators are supported for T a convertible D type and me a python object that supports the corresponding operator overload.
+{{{
+#!d
+PydObject me, p;
+T t;
+p = me + t;
+p = me - t;
+p = me * t;
+p = me / t;
+p = me % t;
+p = me ^^ t; // same as me ** t in python
+p = me << t;
+p = me >> t;
+p = me & t;
+p = me ^ t;
+p = me | t;
+p = me ~ t; // same as me + t in python
+p = +me;
+p = -me;
+p = ~me;
+}}}
+
+===In-place Arithmetic===
+The following in-place operators supported for T a convertible D type and me a python object that supports the corresponding operator overload.
+{{{
+#!d
+PydObject me, p;
+T t;
+p = me += t;
+p = me -= t;
+p = me *= t;
+p = me /= t;
+p = me %= t;
+p = me ^^= t; // same as me **= t in python
+p = me <<= t;
+p = me >>= t;
+p = me & =t;
+p = me ^= t;
+p = me |= t;
+p = me ~= t; // same as me += t in python 
+}}}
+
+
+=== Type Conversion===
+{{{
+#!d
+PydObject as_int();
+PydObject as_long();
+PydObject as_float(); 
+T to_d!(T)(T t);
+}}}
+
