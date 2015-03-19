@@ -3,6 +3,7 @@
 Exposing D classes to Python is easy! The heart of Pyd's class wrapping features is the wrap_class function template.
 
 Calls to wrap_class must occur after calling module_init.
+
 ===See also=== 
 [[http://ariovistus.bitbucket.org/pyd/infrastructure/pyd/class_wrap.html|pyd.class_wrap]]
 
