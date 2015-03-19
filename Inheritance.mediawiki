@@ -1,0 +1,65 @@
+==Inheritance==
+If you wrap both a class and a child of that class, Pyd is smart enough to make the resulting Python classes have a parent-child relationship. Any methods of the parent class will automatically be available to the child class. If the child class overloads any of those methods, it is important that the user wrap them in the module's init function. For example:
+{{{
+#!d
+import std.stdio;
+
+class Base {
+    void foo() { writefln("Base.foo"); }
+    void bar() { writefln("Base.bar"); }
+}
+
+class Derived : Base {
+    void foo() { writefln("Derived.foo"); }
+}
+}}}
+These would be exposed to Python by putting this code in PydMain after the call to module_init:
+{{{
+#!d
+wrap_class!(
+    Base,
+    Def!(Base.foo),
+    Def!(Base.bar),
+);
+
+wrap_class!(
+    Derived,
+    Def!(Derived.foo),
+);
+}}}
+When used in Python, we get the expected behavior:
+{{{
+#!python
+>>> issubclass(Derived, Base)
+True
+>>> b = Base()
+>>> d = Derived()
+>>> b.foo()
+Base.foo
+>>> b.bar()
+Base.bar
+>>> d.foo()
+Derived.foo
+>>> d.bar()
+Base.bar
+}}}
+Polymorphic behavior is also automatically taken care of. Take a function like the following:
+{{{
+#!d
+void polymorphic_call(Base b) {
+    b.foo();
+}
+}}}
+And in Python:
+{{{
+#!python
+>>> class PyClass(Base):
+... 	def foo(self):
+... 		print "PyClass.foo"
+... 
+>>> p = PyClass()
+>>> polymorphic_call(p)
+PyClass.foo
+}}}
+
+interfaces? abstract classes? wut?
