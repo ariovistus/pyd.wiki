@@ -1,6 +1,8 @@
 == Pyd ==
 
 Pyd is a library for the D programming language that wraps the raw Python/C API with a cleaner, simpler interface. It makes exposing raw D functions and classes to Python almost trivially simple. It bears certain similarities to Boost.Python, and indeed Boost.Python is a major influence on Pyd. 
+
+
 == Reference ==
 [[QuickStart|Extending Python with D]]
 
@@ -27,6 +29,8 @@ Pyd is a library for the D programming language that wraps the raw Python/C API 
 
 == Installation ==
 TODO
+
+
 == Status ==
 
 Pyd is currently being developed on Fedora Linux. Its targets are D2 and Python 2.4 through 2.7.
@@ -52,12 +56,16 @@ MIT
 
 ===Pyd===
 >Kirk McDonald
+
 ===CeleriD===
 >David Rushby, Kirk McDonald
+
 ===Python/D Bindings===
 >Deja Augustine, David Rushby, Kirk McDonald
+
 ===meta.Nameof,meta.Demangle===
 >copyright © 2005-2006 Don Clugston.
+
 ===multi_index===
 >Ellery Newcomer
 
